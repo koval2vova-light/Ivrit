@@ -19,7 +19,8 @@
       --success: #16a34a;
       --error: #881337;
       --struct-color: #881337;
-      --past-end-color: #0f766e;
+      --past-end-color: #166534;
+      --future-affix-color: #0ABAB5;
       --chart-1: #2563eb;
       --chart-2: #0d9488;
       --chart-3: #d97706;
@@ -45,6 +46,9 @@
     }
     .past-ending {
       color: var(--past-end-color);
+    }
+    .future-affix {
+      color: var(--future-affix-color);
     }
     .building-card {
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -896,6 +900,8 @@
             html += text;
           } else if (tense === "past" && isEnding) {
             html += `<span class="past-ending">${text}</span>`;
+          } else if (tense === "future" && (i === 0 || (isEnding && (clusters[i].base === "י" || clusters[i].base === "ו")))) {
+            html += `<span class="future-affix">${text}</span>`;
           } else {
             html += `<span class="struct-letter">${text}</span>`;
           }
