@@ -792,6 +792,25 @@
       `;
     }
 
+    function renderGenderIcon(gender) {
+      if (gender === "female") {
+        return `
+          <svg viewBox="0 0 28 34" class="w-7 h-8" role="img" aria-label="Женский род (נְקֵבָה)">
+            <title>Женский род · נְקֵבָה</title>
+            <circle cx="14" cy="7" r="4.3" fill="var(--chart-4)" />
+            <polygon points="14,14 5.5,30.5 22.5,30.5" fill="var(--chart-4)" stroke="var(--chart-4)" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 28 34" class="w-7 h-8" role="img" aria-label="Мужской род (זָכָר)">
+          <title>Мужской род · זָכָר</title>
+          <circle cx="14" cy="7" r="4.3" fill="var(--chart-1)" />
+          <polygon points="5.5,14.5 22.5,14.5 14,30.5" fill="var(--chart-1)" stroke="var(--chart-1)" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+
     function renderPresentCross(forms) {
       // forms: [0]=м.р. ед., [1]=ж.р. ед., [2]=м.р. мн., [3]=ж.р. мн.
       const mascSg = forms[0] || "";
@@ -802,30 +821,18 @@
       return `
         <div class="overflow-x-auto pb-1">
           <div class="min-w-[540px] max-w-3xl mx-auto py-2">
-            <!-- Gender Column Headers -->
+            <!-- Gender Pictogram Headers (Left = Girl, Right = Boy) -->
             <div class="flex items-center justify-center mb-2">
               <div class="w-[114px] sm:w-[134px] shrink-0"></div>
-              <div class="flex-1 grid grid-cols-2 text-center text-xs font-medium">
-                <div class="inline-flex items-center justify-center gap-1.5 text-[var(--muted-foreground)]">
-                  <span class="w-2 h-2 rounded-full" style="background: var(--chart-4);"></span>
-                  <span>Женский род</span>
-                  <span class="hebrew font-semibold text-[var(--foreground)]">${fmtHe("נְקֵבָה")}</span>
+              <div class="flex-1 grid grid-cols-2">
+                <div class="flex items-center justify-center">
+                  ${renderGenderIcon("female")}
                 </div>
-                <div class="inline-flex items-center justify-center gap-1.5 text-[var(--muted-foreground)]">
-                  <span class="w-2 h-2 rounded-full" style="background: var(--chart-1);"></span>
-                  <span>Мужской род</span>
-                  <span class="hebrew font-semibold text-[var(--foreground)]">${fmtHe("זָכָר")}</span>
+                <div class="flex items-center justify-center">
+                  ${renderGenderIcon("male")}
                 </div>
               </div>
               <div class="w-[114px] sm:w-[134px] shrink-0"></div>
-            </div>
-
-            <!-- Top Label: Singular -->
-            <div class="text-center mb-1.5">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs bg-[var(--secondary)] text-[var(--muted-foreground)]">
-                <span>Единственное число</span>
-                <span class="hebrew font-medium text-[var(--foreground)]">${fmtHe("יָחִיד")}</span>
-              </span>
             </div>
 
             <!-- Cross Container -->
@@ -835,13 +842,11 @@
                 ${renderPronounStack(["אֲנִי", "אַתְּ", "הִיא"], "left")}
                 ${renderWhiskersSvg("left")}
                 <div class="flex-1 grid grid-cols-2 rounded-t-2xl border-t border-x border-[var(--border)] overflow-hidden">
-                  <div class="gender-fem h-[116px] px-3 flex flex-col items-center justify-center text-center border-r-2 border-b-2 border-[var(--foreground)]/35">
+                  <div class="gender-fem h-[116px] px-3 flex items-center justify-center text-center border-r-2 border-b-2 border-[var(--foreground)]/35">
                     <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(femSg)}</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-1">ж.р. · ед.ч.</div>
                   </div>
-                  <div class="gender-masc h-[116px] px-3 flex flex-col items-center justify-center text-center border-b-2 border-[var(--foreground)]/35">
+                  <div class="gender-masc h-[116px] px-3 flex items-center justify-center text-center border-b-2 border-[var(--foreground)]/35">
                     <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(mascSg)}</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-1">м.р. · ед.ч.</div>
                   </div>
                 </div>
                 ${renderWhiskersSvg("right")}
@@ -853,26 +858,16 @@
                 ${renderPronounStack(["אֲנַחְנוּ", "אַתֶּן", "הֵן"], "left")}
                 ${renderWhiskersSvg("left")}
                 <div class="flex-1 grid grid-cols-2 rounded-b-2xl border-b border-x border-[var(--border)] overflow-hidden">
-                  <div class="gender-fem h-[116px] px-3 flex flex-col items-center justify-center text-center border-r-2 border-[var(--foreground)]/35">
+                  <div class="gender-fem h-[116px] px-3 flex items-center justify-center text-center border-r-2 border-[var(--foreground)]/35">
                     <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(femPl)}</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-1">ж.р. · мн.ч.</div>
                   </div>
-                  <div class="gender-masc h-[116px] px-3 flex flex-col items-center justify-center text-center">
+                  <div class="gender-masc h-[116px] px-3 flex items-center justify-center text-center">
                     <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(mascPl)}</div>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-1">м.р. · мн.ч.</div>
                   </div>
                 </div>
                 ${renderWhiskersSvg("right")}
                 ${renderPronounStack(["אֲנַחְנוּ", "אַתֶּם", "הֵם"], "right")}
               </div>
-            </div>
-
-            <!-- Bottom Label: Plural -->
-            <div class="text-center mt-1.5">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs bg-[var(--secondary)] text-[var(--muted-foreground)]">
-                <span>Множественное число</span>
-                <span class="hebrew font-medium text-[var(--foreground)]">${fmtHe("רַבִּים")}</span>
-              </span>
             </div>
           </div>
         </div>
@@ -910,18 +905,14 @@
 
       return `
         <div class="max-w-2xl mx-auto py-1 space-y-2.5">
-          <!-- Column Legend: Left = Fem, Center = Common, Right = Masc -->
-          <div class="grid grid-cols-3 items-center text-xs text-[var(--muted-foreground)] px-1 pb-1 border-b border-[var(--border)]">
-            <div class="inline-flex items-center justify-start gap-1.5">
-              <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--chart-4);"></span>
-              <span>Женский</span>
-              <span class="hebrew font-semibold text-[var(--foreground)] hidden sm:inline">${fmtHe("נְקֵבָה")}</span>
+          <!-- Column Legend: Left = Girl, Center = Common, Right = Boy -->
+          <div class="grid grid-cols-3 items-center px-1 pb-1.5 border-b border-[var(--border)]">
+            <div class="flex items-center justify-center">
+              ${renderGenderIcon("female")}
             </div>
-            <div class="text-center font-medium text-[var(--foreground)]">Общая форма</div>
-            <div class="inline-flex items-center justify-end gap-1.5">
-              <span class="hebrew font-semibold text-[var(--foreground)] hidden sm:inline">${fmtHe("זָכָר")}</span>
-              <span>Мужской</span>
-              <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--chart-1);"></span>
+            <div class="text-center text-xs font-medium text-[var(--muted-foreground)]">Общая форма</div>
+            <div class="flex items-center justify-center">
+              ${renderGenderIcon("male")}
             </div>
           </div>
 
