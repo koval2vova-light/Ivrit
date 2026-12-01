@@ -6,6 +6,22 @@
   <title>ЖК «7 Биньянов» — Интерактивная карта иврита</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #64748b;
+      --primary: #1e293b;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #db2777;
+    }
     .hebrew {
       direction: rtl;
       unicode-bidi: isolate;
@@ -27,6 +43,28 @@
     .menorah-arc {
       transition: stroke-opacity 200ms ease, stroke-width 200ms ease;
     }
+    .gender-masc {
+      background: color-mix(in srgb, var(--chart-1) 7%, var(--card));
+      border-color: color-mix(in srgb, var(--chart-1) 28%, var(--border));
+    }
+    .gender-fem {
+      background: color-mix(in srgb, var(--chart-4) 7%, var(--card));
+      border-color: color-mix(in srgb, var(--chart-4) 28%, var(--border));
+    }
+    .gender-common {
+      background: var(--card);
+      border-color: var(--border);
+    }
+    .pronoun-pill-masc {
+      background: color-mix(in srgb, var(--chart-1) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--chart-1) 32%, var(--border));
+      color: var(--foreground);
+    }
+    .pronoun-pill-fem {
+      background: color-mix(in srgb, var(--chart-4) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--chart-4) 32%, var(--border));
+      color: var(--foreground);
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -37,7 +75,7 @@
       <div class="space-y-1">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-            Интерактивная доска · Прототип v1
+            Интерактивная доска · v1.1
           </span>
           <span class="text-xs text-[var(--muted-foreground)] hebrew">7 בניינים · מפת הגזרות</span>
         </div>
@@ -708,21 +746,255 @@
       });
     }
 
+    function deriveAtenFromAtem(atemForm) {
+      if (!atemForm) return "";
+      return atemForm.replace(/ם$/, "ן");
+    }
+
+    function renderWhiskersSvg(side) {
+      const color = side === "left" ? "var(--chart-4)" : "var(--chart-1)";
+      if (side === "left") {
+        return `
+          <svg viewBox="0 0 48 108" class="w-10 sm:w-12 h-[108px] shrink-0 overflow-visible" aria-hidden="true">
+            <path d="M 48 54 C 28 54, 24 15, 2 15" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.7" />
+            <path d="M 48 54 L 2 54" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.7" />
+            <path d="M 48 54 C 28 54, 24 93, 2 93" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.7" />
+            <circle cx="46" cy="54" r="3" fill="${color}" />
+            <circle cx="2" cy="15" r="2.2" fill="${color}" />
+            <circle cx="2" cy="54" r="2.2" fill="${color}" />
+            <circle cx="2" cy="93" r="2.2" fill="${color}" />
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 48 108" class="w-10 sm:w-12 h-[108px] shrink-0 overflow-visible" aria-hidden="true">
+          <path d="M 0 54 C 20 54, 24 15, 46 15" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.7" />
+          <path d="M 0 54 L 46 54" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.7" />
+          <path d="M 0 54 C 20 54, 24 93, 46 93" fill="none" stroke="${color}" stroke-width="1.8" stroke-opacity="0.7" />
+          <circle cx="2" cy="54" r="3" fill="${color}" />
+          <circle cx="46" cy="15" r="2.2" fill="${color}" />
+          <circle cx="46" cy="54" r="2.2" fill="${color}" />
+          <circle cx="46" cy="93" r="2.2" fill="${color}" />
+        </svg>
+      `;
+    }
+
+    function renderPronounStack(pronouns, side) {
+      const pillClass = side === "left" ? "pronoun-pill-fem" : "pronoun-pill-masc";
+      return `
+        <div class="w-[74px] sm:w-[86px] h-[108px] flex flex-col justify-between shrink-0">
+          ${pronouns.map(p => `
+            <div class="h-[30px] px-2 rounded-lg border ${pillClass} flex items-center justify-center">
+              <span class="hebrew text-sm sm:text-base font-semibold leading-none">${fmtHe(p)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderPresentCross(forms) {
+      // forms: [0]=м.р. ед., [1]=ж.р. ед., [2]=м.р. мн., [3]=ж.р. мн.
+      const mascSg = forms[0] || "";
+      const femSg = forms[1] || "";
+      const mascPl = forms[2] || "";
+      const femPl = forms[3] || "";
+
+      return `
+        <div class="overflow-x-auto pb-1">
+          <div class="min-w-[540px] max-w-3xl mx-auto py-2">
+            <!-- Gender Column Headers -->
+            <div class="flex items-center justify-center mb-2">
+              <div class="w-[114px] sm:w-[134px] shrink-0"></div>
+              <div class="flex-1 grid grid-cols-2 text-center text-xs font-medium">
+                <div class="inline-flex items-center justify-center gap-1.5 text-[var(--muted-foreground)]">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--chart-4);"></span>
+                  <span>Женский род</span>
+                  <span class="hebrew font-semibold text-[var(--foreground)]">${fmtHe("נְקֵבָה")}</span>
+                </div>
+                <div class="inline-flex items-center justify-center gap-1.5 text-[var(--muted-foreground)]">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--chart-1);"></span>
+                  <span>Мужской род</span>
+                  <span class="hebrew font-semibold text-[var(--foreground)]">${fmtHe("זָכָר")}</span>
+                </div>
+              </div>
+              <div class="w-[114px] sm:w-[134px] shrink-0"></div>
+            </div>
+
+            <!-- Top Label: Singular -->
+            <div class="text-center mb-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                <span>Единственное число</span>
+                <span class="hebrew font-medium text-[var(--foreground)]">${fmtHe("יָחִיד")}</span>
+              </span>
+            </div>
+
+            <!-- Cross Container -->
+            <div class="space-y-0">
+              <!-- Top Row: Singular (Fem left | Masc right) -->
+              <div class="flex items-center">
+                ${renderPronounStack(["אֲנִי", "אַתְּ", "הִיא"], "left")}
+                ${renderWhiskersSvg("left")}
+                <div class="flex-1 grid grid-cols-2 rounded-t-2xl border-t border-x border-[var(--border)] overflow-hidden">
+                  <div class="gender-fem h-[116px] px-3 flex flex-col items-center justify-center text-center border-r-2 border-b-2 border-[var(--foreground)]/35">
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(femSg)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-1">ж.р. · ед.ч.</div>
+                  </div>
+                  <div class="gender-masc h-[116px] px-3 flex flex-col items-center justify-center text-center border-b-2 border-[var(--foreground)]/35">
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(mascSg)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-1">м.р. · ед.ч.</div>
+                  </div>
+                </div>
+                ${renderWhiskersSvg("right")}
+                ${renderPronounStack(["אֲנִי", "אַתָּה", "הוּא"], "right")}
+              </div>
+
+              <!-- Bottom Row: Plural (Fem left | Masc right) -->
+              <div class="flex items-center">
+                ${renderPronounStack(["אֲנַחְנוּ", "אַתֶּן", "הֵן"], "left")}
+                ${renderWhiskersSvg("left")}
+                <div class="flex-1 grid grid-cols-2 rounded-b-2xl border-b border-x border-[var(--border)] overflow-hidden">
+                  <div class="gender-fem h-[116px] px-3 flex flex-col items-center justify-center text-center border-r-2 border-[var(--foreground)]/35">
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(femPl)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-1">ж.р. · мн.ч.</div>
+                  </div>
+                  <div class="gender-masc h-[116px] px-3 flex flex-col items-center justify-center text-center">
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(mascPl)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-1">м.р. · мн.ч.</div>
+                  </div>
+                </div>
+                ${renderWhiskersSvg("right")}
+                ${renderPronounStack(["אֲנַחְנוּ", "אַתֶּם", "הֵם"], "right")}
+              </div>
+            </div>
+
+            <!-- Bottom Label: Plural -->
+            <div class="text-center mt-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                <span>Множественное число</span>
+                <span class="hebrew font-medium text-[var(--foreground)]">${fmtHe("רַבִּים")}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVerbCell(pronounHe, pronounRu, form, toneClass) {
+      return `
+        <div class="rounded-xl border ${toneClass} px-3.5 py-2.5 text-center flex flex-col items-center justify-center gap-0.5">
+          <div class="flex items-center justify-center gap-1.5 text-xs">
+            <span class="hebrew text-sm sm:text-base font-semibold text-[var(--foreground)]">${fmtHe(pronounHe)}</span>
+            <span class="text-[var(--muted-foreground)]">· ${pronounRu}</span>
+          </div>
+          <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)] leading-snug">
+            ${fmtHe(form)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSymmetricalTense(tense, forms) {
+      // Past forms indices: 0=אני, 1=אתה, 2=את, 3=הוא, 4=היא, 5=אנחנו, 6=אתם (אתן derived), 7=הם/הן
+      // Future forms indices: 0=אני, 1=אתה/היא, 2=את, 3=הוא, 4=אנחנו, 5=אתם/אתן, 6=הם/הן
+      const isPast = tense === "past";
+
+      const ani = forms[0] || "";
+      const ata = forms[1] || "";
+      const at = forms[2] || "";
+      const hu = forms[3] || "";
+      const hi = isPast ? (forms[4] || "") : (forms[1] || "");
+      const anachnu = isPast ? (forms[5] || "") : (forms[4] || "");
+      const atem = isPast ? (forms[6] || "") : (forms[5] || "");
+      const aten = isPast ? deriveAtenFromAtem(forms[6] || "") : "";
+      const hemHen = isPast ? (forms[7] || "") : (forms[6] || "");
+
+      return `
+        <div class="max-w-2xl mx-auto py-1 space-y-2.5">
+          <!-- Column Legend: Left = Fem, Center = Common, Right = Masc -->
+          <div class="grid grid-cols-3 items-center text-xs text-[var(--muted-foreground)] px-1 pb-1 border-b border-[var(--border)]">
+            <div class="inline-flex items-center justify-start gap-1.5">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--chart-4);"></span>
+              <span>Женский</span>
+              <span class="hebrew font-semibold text-[var(--foreground)] hidden sm:inline">${fmtHe("נְקֵבָה")}</span>
+            </div>
+            <div class="text-center font-medium text-[var(--foreground)]">Общая форма</div>
+            <div class="inline-flex items-center justify-end gap-1.5">
+              <span class="hebrew font-semibold text-[var(--foreground)] hidden sm:inline">${fmtHe("זָכָר")}</span>
+              <span>Мужской</span>
+              <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--chart-1);"></span>
+            </div>
+          </div>
+
+          <!-- Singular Group -->
+          <div class="space-y-2">
+            <!-- Row 1: אני (Center) -->
+            <div class="max-w-[260px] mx-auto">
+              ${renderVerbCell("אֲנִי", "я", ani, "gender-common")}
+            </div>
+
+            <!-- Row 2: את (Left / Fem) | אתה (Right / Masc) -->
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+              ${renderVerbCell("אַתְּ", "ты (ж.)", at, "gender-fem")}
+              ${renderVerbCell("אַתָּה", "ты (м.)", ata, "gender-masc")}
+            </div>
+
+            <!-- Row 3: היא (Left / Fem) | הוא (Right / Masc) -->
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+              ${renderVerbCell("הִיא", "она", hi, "gender-fem")}
+              ${renderVerbCell("הוּא", "он", hu, "gender-masc")}
+            </div>
+          </div>
+
+          <!-- Divider between Singular and Plural -->
+          <div class="flex items-center gap-3 py-1">
+            <div class="h-px flex-1 bg-[var(--border)]"></div>
+            <span class="text-xs text-[var(--muted-foreground)]">
+              Множественное число · <span class="hebrew font-medium text-[var(--foreground)]">${fmtHe("רַבִּים")}</span>
+            </span>
+            <div class="h-px flex-1 bg-[var(--border)]"></div>
+          </div>
+
+          <!-- Plural Group -->
+          <div class="space-y-2">
+            <!-- Row 4: אנחנו (Center) -->
+            <div class="max-w-[260px] mx-auto">
+              ${renderVerbCell("אֲנַחְנוּ", "мы", anachnu, "gender-common")}
+            </div>
+
+            <!-- Row 5: אתם / אתן (Split in Past, Centered in Future) -->
+            ${isPast ? `
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+                ${renderVerbCell("אַתֶּן", "вы (ж.)", aten, "gender-fem")}
+                ${renderVerbCell("אַתֶּם", "вы (м.)", atem, "gender-masc")}
+              </div>
+            ` : `
+              <div class="max-w-[260px] mx-auto">
+                ${renderVerbCell("אַתֶּם / אַתֶּן", "вы", atem, "gender-common")}
+              </div>
+            `}
+
+            <!-- Row 6: הם/הן (Center) -->
+            <div class="max-w-[260px] mx-auto">
+              ${renderVerbCell("הֵם / הֵן", "они", hemHen, "gender-common")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderInspector() {
       const panel = document.getElementById("inspectorPanel");
       const b = getBuilding(selectedBuildingId);
       const f = getFloor(b, selectedFloorId);
       const partner = b.pairId ? getBuilding(b.pairId) : null;
 
-      // Determine tense data
-      let pronouns = PRONOUNS_PRESENT;
-      let forms = f.present;
-      if (selectedTense === "past") {
-        pronouns = PRONOUNS_PAST;
-        forms = f.past;
-      } else if (selectedTense === "future") {
-        pronouns = PRONOUNS_FUTURE;
-        forms = f.future;
+      let conjugationHtml = "";
+      if (selectedTense === "present") {
+        conjugationHtml = renderPresentCross(f.present);
+      } else if (selectedTense === "past") {
+        conjugationHtml = renderSymmetricalTense("past", f.past);
+      } else {
+        conjugationHtml = renderSymmetricalTense("future", f.future);
       }
 
       const partnerHasSameFloor = partner && partner.floors.some(pf => pf.id === f.id);
@@ -814,9 +1086,9 @@
           </div>
         </div>
 
-        <!-- 3 Tenses Tabs & Conjugation Grid -->
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- 3 Tenses Tabs & Conjugation Diagram -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
             <div class="inline-flex rounded-xl p-1 bg-[var(--secondary)] border border-[var(--border)]">
               ${[
                 { id: "present", label: "Настоящее", he: "הוֹוֶה" },
@@ -841,22 +1113,9 @@
             </div>
           </div>
 
-          <!-- Conjugation Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            ${forms.map((form, idx) => {
-              const p = pronouns[idx] || { he: "", ru: "" };
-              return `
-                <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/50 p-3 flex flex-col justify-between gap-1.5">
-                  <div class="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
-                    <span>${p.ru}</span>
-                    <span class="hebrew font-medium">${fmtHe(p.he)}</span>
-                  </div>
-                  <div class="hebrew text-xl sm:text-2xl font-bold text-[var(--foreground)] text-right pt-1">
-                    ${fmtHe(form)}
-                  </div>
-                </div>
-              `;
-            }).join("")}
+          <!-- Visual Conjugation Layout -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)]/40 p-3 sm:p-5">
+            ${conjugationHtml}
           </div>
         </div>
       `;
