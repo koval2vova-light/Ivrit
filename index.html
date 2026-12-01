@@ -17,7 +17,9 @@
       --primary: #1e293b;
       --primary-foreground: #ffffff;
       --success: #16a34a;
-      --error: #dc2626;
+      --error: #881337;
+      --struct-color: #881337;
+      --past-end-color: #0f766e;
       --chart-1: #2563eb;
       --chart-2: #0d9488;
       --chart-3: #d97706;
@@ -30,7 +32,19 @@
       line-height: 1.5;
     }
     .struct-letter {
-      color: var(--error);
+      color: var(--struct-color);
+    }
+    .present-ending {
+      color: var(--struct-color);
+      border: 1.5px dashed var(--struct-color);
+      border-radius: 6px;
+      padding: 0 3px;
+      margin-inline-start: 2px;
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .past-ending {
+      color: var(--past-end-color);
     }
     .building-card {
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -822,7 +836,7 @@
       return { pre: 0, metathesis: false };
     }
 
-    function fmtVerbStruct(word, binyanId, gizraId, rootStr, tense) {
+    function fmtVerbStruct(word, binyanId, gizraId, rootStr, tense, presentSlot) {
       if (!word) return "";
       const clusters = splitHeClusters(word);
       const rootLetters = rootStr.split("-").map(normHeLetter);
@@ -847,6 +861,7 @@
 
       const isRoot = new Array(clusters.length).fill(false);
       let pos = pre;
+      let lastRootIdx = -1;
       for (let r = 0; r < targetRoot.length; r++) {
         const wanted = targetRoot[r];
         for (let i = pos; i < clusters.length; i++) {
@@ -855,16 +870,41 @@
           }
           if (normHeLetter(clusters[i].base) === wanted) {
             isRoot[i] = true;
+            lastRootIdx = i;
             pos = i + 1;
             break;
           }
         }
       }
 
-      return clusters.map((c, i) => {
-        const text = showNikud ? c.cluster : c.base;
-        return isRoot[i] ? text : `<span class="struct-letter">${text}</span>`;
-      }).join("");
+      const boxPresentEnd = tense === "present" && presentSlot > 0;
+      let html = "";
+      let boxBuf = "";
+
+      for (let i = 0; i < clusters.length; i++) {
+        const text = showNikud ? clusters[i].cluster : clusters[i].base;
+        const isEnding = lastRootIdx >= 0 && i > lastRootIdx;
+
+        if (boxPresentEnd && isEnding) {
+          boxBuf += text;
+        } else {
+          if (boxBuf) {
+            html += `<span class="present-ending">${boxBuf}</span>`;
+            boxBuf = "";
+          }
+          if (isRoot[i]) {
+            html += text;
+          } else if (tense === "past" && isEnding) {
+            html += `<span class="past-ending">${text}</span>`;
+          } else {
+            html += `<span class="struct-letter">${text}</span>`;
+          }
+        }
+      }
+      if (boxBuf) {
+        html += `<span class="present-ending">${boxBuf}</span>`;
+      }
+      return html;
     }
 
     function renderWhiskersSvg(side) {
@@ -929,11 +969,11 @@
 
     function renderPresentCross(forms, ctx) {
       // forms: [0]=м.р. ед., [1]=ж.р. ед., [2]=м.р. мн., [3]=ж.р. мн.
-      const fmt = w => fmtVerbStruct(w, ctx.binyanId, ctx.gizraId, ctx.root, "present");
-      const mascSg = fmt(forms[0] || "");
-      const femSg = fmt(forms[1] || "");
-      const mascPl = fmt(forms[2] || "");
-      const femPl = fmt(forms[3] || "");
+      const fmt = (w, slot) => fmtVerbStruct(w, ctx.binyanId, ctx.gizraId, ctx.root, "present", slot);
+      const mascSg = fmt(forms[0] || "", 0);
+      const femSg = fmt(forms[1] || "", 1);
+      const mascPl = fmt(forms[2] || "", 2);
+      const femPl = fmt(forms[3] || "", 3);
 
       return `
         <div class="overflow-x-auto pb-1">
