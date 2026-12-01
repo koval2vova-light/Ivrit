@@ -17,6 +17,7 @@
       --primary: #1e293b;
       --primary-foreground: #ffffff;
       --success: #16a34a;
+      --error: #dc2626;
       --chart-1: #2563eb;
       --chart-2: #0d9488;
       --chart-3: #d97706;
@@ -27,6 +28,9 @@
       unicode-bidi: isolate;
       font-family: "Frank Ruhl Libre", "David Libre", "Heebo", "Arial Hebrew", "Segoe UI", Tahoma, sans-serif;
       line-height: 1.5;
+    }
+    .struct-letter {
+      color: var(--error);
     }
     .building-card {
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -750,6 +754,84 @@
       return atemForm.replace(/ם$/, "ן");
     }
 
+    const SOFIT_MAP = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+    function normHeLetter(ch) {
+      return SOFIT_MAP[ch] || ch;
+    }
+
+    function splitHeClusters(word) {
+      const clusters = [];
+      for (const ch of word) {
+        if (/[\u0591-\u05C7]/.test(ch)) {
+          if (clusters.length) clusters[clusters.length - 1].cluster += ch;
+        } else {
+          clusters.push({ base: ch, cluster: ch });
+        }
+      }
+      return clusters;
+    }
+
+    function getPrefixInfo(binyanId, tense, rootLetters) {
+      const sibilants = new Set(["ש", "ס", "צ", "ז"]);
+      const isMetathesis = binyanId === "hitpael" && sibilants.has(rootLetters[0]);
+      if (binyanId === "paal") return { pre: tense === "infinitive" || tense === "future" ? 1 : 0, metathesis: false };
+      if (binyanId === "piel") return { pre: tense === "past" ? 0 : 1, metathesis: false };
+      if (binyanId === "pual") return { pre: tense === "past" ? 0 : 1, metathesis: false };
+      if (binyanId === "hifil") return { pre: tense === "infinitive" ? 2 : 1, metathesis: false };
+      if (binyanId === "hufal") return { pre: 2, metathesis: false };
+      if (binyanId === "nifal") return { pre: tense === "infinitive" ? 2 : 1, metathesis: false };
+      if (binyanId === "hitpael") {
+        if (isMetathesis) return { pre: tense === "infinitive" ? 2 : 1, metathesis: true };
+        return { pre: tense === "infinitive" ? 3 : 2, metathesis: false };
+      }
+      return { pre: 0, metathesis: false };
+    }
+
+    function fmtVerbStruct(word, binyanId, gizraId, rootStr, tense) {
+      if (!word) return "";
+      const clusters = splitHeClusters(word);
+      const rootLetters = rootStr.split("-").map(normHeLetter);
+      const { pre, metathesis } = getPrefixInfo(binyanId, tense, rootLetters);
+
+      let targetRoot = [...rootLetters];
+      if (gizraId === "lamed-he") {
+        targetRoot = rootLetters.slice(0, -1);
+      } else if (gizraId === "pe-yod") {
+        if (binyanId === "nifal" || binyanId === "hifil" || (binyanId === "paal" && (tense === "infinitive" || tense === "future"))) {
+          targetRoot = rootLetters.slice(1);
+        }
+      } else if (gizraId === "ayin-vav") {
+        const stemBases = clusters.slice(pre).map(c => normHeLetter(c.base));
+        const idx0 = stemBases.indexOf(rootLetters[0]);
+        const idx2 = idx0 >= 0 ? stemBases.indexOf(rootLetters[2], idx0 + 1) : -1;
+        const midBetween = idx0 >= 0 && idx2 > idx0 + 1 ? stemBases.slice(idx0 + 1, idx2) : [];
+        if (!midBetween.includes(rootLetters[1])) {
+          targetRoot = [rootLetters[0], rootLetters[2]];
+        }
+      }
+
+      const isRoot = new Array(clusters.length).fill(false);
+      let pos = pre;
+      for (let r = 0; r < targetRoot.length; r++) {
+        const wanted = targetRoot[r];
+        for (let i = pos; i < clusters.length; i++) {
+          if (metathesis && r === 1 && i === pre + 1 && normHeLetter(clusters[i].base) === "ת") {
+            continue;
+          }
+          if (normHeLetter(clusters[i].base) === wanted) {
+            isRoot[i] = true;
+            pos = i + 1;
+            break;
+          }
+        }
+      }
+
+      return clusters.map((c, i) => {
+        const text = showNikud ? c.cluster : c.base;
+        return isRoot[i] ? text : `<span class="struct-letter">${text}</span>`;
+      }).join("");
+    }
+
     function renderWhiskersSvg(side) {
       const color = side === "left" ? "var(--chart-4)" : "var(--chart-1)";
       if (side === "left") {
@@ -810,12 +892,13 @@
       `;
     }
 
-    function renderPresentCross(forms) {
+    function renderPresentCross(forms, ctx) {
       // forms: [0]=м.р. ед., [1]=ж.р. ед., [2]=м.р. мн., [3]=ж.р. мн.
-      const mascSg = forms[0] || "";
-      const femSg = forms[1] || "";
-      const mascPl = forms[2] || "";
-      const femPl = forms[3] || "";
+      const fmt = w => fmtVerbStruct(w, ctx.binyanId, ctx.gizraId, ctx.root, "present");
+      const mascSg = fmt(forms[0] || "");
+      const femSg = fmt(forms[1] || "");
+      const mascPl = fmt(forms[2] || "");
+      const femPl = fmt(forms[3] || "");
 
       return `
         <div class="overflow-x-auto pb-1">
@@ -842,10 +925,10 @@
                 ${renderWhiskersSvg("left")}
                 <div class="flex-1 grid grid-cols-2 rounded-t-2xl border-t border-x border-[var(--border)] overflow-hidden">
                   <div class="gender-fem h-[116px] px-3 flex items-center justify-center text-center border-r-2 border-b-2 border-[var(--foreground)]/35">
-                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(femSg)}</div>
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${femSg}</div>
                   </div>
                   <div class="gender-masc h-[116px] px-3 flex items-center justify-center text-center border-b-2 border-[var(--foreground)]/35">
-                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(mascSg)}</div>
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${mascSg}</div>
                   </div>
                 </div>
                 ${renderWhiskersSvg("right")}
@@ -858,10 +941,10 @@
                 ${renderWhiskersSvg("left")}
                 <div class="flex-1 grid grid-cols-2 rounded-b-2xl border-b border-x border-[var(--border)] overflow-hidden">
                   <div class="gender-fem h-[116px] px-3 flex items-center justify-center text-center border-r-2 border-[var(--foreground)]/35">
-                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(femPl)}</div>
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${femPl}</div>
                   </div>
                   <div class="gender-masc h-[116px] px-3 flex items-center justify-center text-center">
-                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${fmtHe(mascPl)}</div>
+                    <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)]">${mascPl}</div>
                   </div>
                 </div>
                 ${renderWhiskersSvg("right")}
@@ -873,31 +956,32 @@
       `;
     }
 
-    function renderVerbCell(pronounHe, form, toneClass) {
+    function renderVerbCell(pronounHe, formHtml, toneClass) {
       return `
         <div class="rounded-xl border ${toneClass} px-3.5 py-2.5 text-center flex flex-col items-center justify-center gap-0.5">
           <div class="hebrew text-sm sm:text-base font-semibold text-[var(--muted-foreground)]">${fmtHe(pronounHe)}</div>
           <div class="hebrew text-2xl sm:text-3xl font-bold text-[var(--foreground)] leading-snug">
-            ${fmtHe(form)}
+            ${formHtml}
           </div>
         </div>
       `;
     }
 
-    function renderSymmetricalTense(tense, forms) {
+    function renderSymmetricalTense(tense, forms, ctx) {
       // Past forms indices: 0=אני, 1=אתה, 2=את, 3=הוא, 4=היא, 5=אנחנו, 6=אתם (אתן derived), 7=הם/הן
       // Future forms indices: 0=אני, 1=אתה/היא, 2=את, 3=הוא, 4=אנחנו, 5=אתם/אתן, 6=הם/הן
       const isPast = tense === "past";
+      const fmt = w => fmtVerbStruct(w, ctx.binyanId, ctx.gizraId, ctx.root, tense);
 
-      const ani = forms[0] || "";
-      const ata = forms[1] || "";
-      const at = forms[2] || "";
-      const hu = forms[3] || "";
-      const hi = isPast ? (forms[4] || "") : (forms[1] || "");
-      const anachnu = isPast ? (forms[5] || "") : (forms[4] || "");
-      const atem = isPast ? (forms[6] || "") : (forms[5] || "");
-      const aten = isPast ? deriveAtenFromAtem(forms[6] || "") : "";
-      const hemHen = isPast ? (forms[7] || "") : (forms[6] || "");
+      const ani = fmt(forms[0] || "");
+      const ata = fmt(forms[1] || "");
+      const at = fmt(forms[2] || "");
+      const hu = fmt(forms[3] || "");
+      const hi = fmt(isPast ? (forms[4] || "") : (forms[1] || ""));
+      const anachnu = fmt(isPast ? (forms[5] || "") : (forms[4] || ""));
+      const atem = fmt(isPast ? (forms[6] || "") : (forms[5] || ""));
+      const aten = isPast ? fmt(deriveAtenFromAtem(forms[6] || "")) : "";
+      const hemHen = fmt(isPast ? (forms[7] || "") : (forms[6] || ""));
 
       return `
         <div class="max-w-2xl mx-auto py-1 space-y-2.5">
@@ -972,14 +1056,15 @@
       const b = getBuilding(selectedBuildingId);
       const f = getFloor(b, selectedFloorId);
       const partner = b.pairId ? getBuilding(b.pairId) : null;
+      const morphCtx = { binyanId: b.id, gizraId: f.id, root: f.root };
 
       let conjugationHtml = "";
       if (selectedTense === "present") {
-        conjugationHtml = renderPresentCross(f.present);
+        conjugationHtml = renderPresentCross(f.present, morphCtx);
       } else if (selectedTense === "past") {
-        conjugationHtml = renderSymmetricalTense("past", f.past);
+        conjugationHtml = renderSymmetricalTense("past", f.past, morphCtx);
       } else {
-        conjugationHtml = renderSymmetricalTense("future", f.future);
+        conjugationHtml = renderSymmetricalTense("future", f.future, morphCtx);
       }
 
       const partnerHasSameFloor = partner && partner.floors.some(pf => pf.id === f.id);
@@ -1028,7 +1113,7 @@
                 ${fmtHe("שֵׁם הַפּוֹעַל")}
               </div>
               ${f.infinitive
-                ? `<div class="hebrew text-3xl sm:text-4xl font-bold mt-1 text-[var(--foreground)]">${fmtHe(f.infinitive)}</div>`
+                ? `<div class="hebrew text-3xl sm:text-4xl font-bold mt-1 text-[var(--foreground)]">${fmtVerbStruct(f.infinitive, b.id, f.id, f.root, "infinitive")}</div>`
                 : `<div class="hebrew text-lg font-semibold mt-1.5 text-[var(--muted-foreground)]">—</div>`
               }
             </div>
