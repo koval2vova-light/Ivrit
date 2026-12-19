@@ -723,9 +723,11 @@
               ${b.floors.map(f => {
                 const isFloorSelected = isSelected && f.id === selectedFloorId;
                 const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : "";
-                const floorVerb = f.infinitive ? fmtHe(f.infinitive) : fmtHe(f.present[0]);
+                const floorVerb = f.infinitive
+                  ? fmtVerbStruct(f.infinitive, b.id, f.id, f.root, "infinitive")
+                  : fmtVerbStruct(f.present[0], b.id, f.id, f.root, "present", 0);
                 const floorClasses = isFloorSelected
-                  ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold"
+                  ? "bg-[var(--secondary)] text-[var(--foreground)] border-[var(--primary)] ring-1 ring-[var(--primary)] font-semibold"
                   : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
 
                 return `
