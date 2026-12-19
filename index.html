@@ -738,11 +738,11 @@
                     data-floor="${f.id}"
                     class="floor-btn w-full text-center px-2 py-2 rounded-lg border cursor-pointer ${floorClasses}"
                   >
-                    <div class="flex items-center justify-center gap-1">
-                      ${badgeIcon ? `<span class="text-xs opacity-70">${badgeIcon}</span>` : ""}
-                      <span class="hebrew text-base font-bold leading-snug">${floorVerb}</span>
+                    <div class="flex items-center justify-center gap-1 opacity-75">
+                      ${badgeIcon ? `<span class="text-xs">${badgeIcon}</span>` : ""}
+                      <span class="hebrew text-xs font-light leading-snug">${fmtHe(f.gizraHe)}</span>
                     </div>
-                    <div class="hebrew text-xs opacity-75 mt-0.5 leading-snug">${fmtHe(f.gizraHe)}</div>
+                    <div class="hebrew text-base font-bold mt-0.5 leading-snug">${floorVerb}</div>
                   </button>
                 `;
               }).join("")}
