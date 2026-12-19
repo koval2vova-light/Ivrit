@@ -102,6 +102,7 @@
     }
       .scheme-box { display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.4rem; border:2px solid var(--foreground); border-radius:.5rem; margin:0 .12rem; position:relative; background:var(--card); }
     .scheme-box sup { position:absolute; top:-.55rem; right:-.2rem; font-size:.6rem; font-weight:700; background:var(--foreground); color:var(--background); border-radius:9999px; width:.95rem; height:.95rem; display:flex; align-items:center; justify-content:center; font-family:sans-serif; }
+    .scheme-sm { width:1.05rem; height:1.35rem; border-width:1.6px; margin:0 .05rem; border-radius:.3rem; }
     .trainer-on .verb-form:not(.revealed) { filter: blur(11px); cursor: pointer; user-select: none; }
     .trainer-on .verb-form.revealed { cursor: pointer; }
   </style>
@@ -1370,8 +1371,8 @@
                 const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : f.isBasement ? "▾" : "";
                 const primaryVerb = getFloorVerbs(f)[0];
                 const floorVerb = primaryVerb.infinitive
-                  ? fmtVerbStruct(primaryVerb.infinitive, b.id, f.id, primaryVerb.root, "infinitive")
-                  : fmtVerbStruct(primaryVerb.present[0], b.id, f.id, primaryVerb.root, "present", 0);
+                  ? renderSchemeBoxes(primaryVerb.infinitive, b, f, primaryVerb.root, "infinitive", true)
+                  : renderSchemeBoxes(primaryVerb.present[0], b, f, primaryVerb.root, "present", true);
                 const floorClasses = isFloorSelected
                   ? "bg-[var(--secondary)] text-[var(--foreground)] border-[var(--primary)] ring-1 ring-[var(--primary)]"
                   : f.isBasement
@@ -1857,12 +1858,12 @@
       `;
     }
 
-    function renderSchemeBoxes(word, b, f, root) {
-      const html = fmtVerbStruct(word, b.id, f.id, root, "infinitive");
+    function renderSchemeBoxes(word, b, f, root, tense = "infinitive", small = false) {
+      const html = fmtVerbStruct(word, b.id, f.id, root, tense, 0);
       let n = 0;
       return html.split(/(<span[^>]*>[\s\S]*?<\/span>)/).map(part => {
         if (part.startsWith("<span")) return part;
-        return splitHeClusters(part).map(() => `<span class="scheme-box"><sup>${++n}</sup></span>`).join("");
+        return splitHeClusters(part).map(() => `<span class="scheme-box${small ? " scheme-sm" : ""}"></span>`).join("");
       }).join("");
     }
 
@@ -1984,8 +1985,7 @@
                   ${fmtHe("שֵׁם הַפּוֹעַל")}
                 </div>
                 ${v.infinitive
-                  ? `<div class="hebrew text-3xl sm:text-4xl font-bold mt-1 text-[var(--foreground)] verb-form">${fmtVerbStruct(v.infinitive, b.id, f.id, v.root, "infinitive")}</div>
-                     <div class="mt-3 flex items-center gap-2 flex-wrap" title="תַּבְנִית"><span class="hebrew text-xs text-[var(--muted-foreground)]">${fmtHe("תַּבְנִית")}</span><div class="hebrew text-2xl font-bold leading-[3rem]" dir="rtl">${renderSchemeBoxes(v.infinitive, b, f, v.root)}</div></div>`
+                  ? `<div class="hebrew text-3xl sm:text-4xl font-bold mt-1 text-[var(--foreground)] verb-form">${fmtVerbStruct(v.infinitive, b.id, f.id, v.root, "infinitive")}</div>`
                   : `<div class="hebrew text-lg font-semibold mt-1.5 text-[var(--muted-foreground)]">—</div>`
                 }
               </div>
