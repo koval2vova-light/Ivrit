@@ -17,10 +17,10 @@
       --primary: #1e293b;
       --primary-foreground: #ffffff;
       --success: #16a34a;
-      --error: #881337;
-      --struct-color: #881337;
-      --past-end-color: #166534;
-      --future-affix-color: #0ABAB5;
+      --error: #dc2626;
+      --struct-color: #9333ea;
+      --ending-color: #16a34a;
+      --future-affix-color: #06b6d4;
       --chart-1: #2563eb;
       --chart-2: #0d9488;
       --chart-3: #d97706;
@@ -35,17 +35,14 @@
     .struct-letter {
       color: var(--struct-color);
     }
-    .present-ending {
-      color: var(--struct-color);
-      border: 1.5px dashed var(--struct-color);
+    .ending-box {
+      color: var(--ending-color);
+      border: 1.8px dashed var(--ending-color);
       border-radius: 6px;
       padding: 0 3px;
       margin-inline-start: 2px;
       display: inline-block;
-      line-height: 1.2;
-    }
-    .past-ending {
-      color: var(--past-end-color);
+      line-height: 1.15;
     }
     .future-affix {
       color: var(--future-affix-color);
@@ -881,26 +878,53 @@
         }
       }
 
-      const boxPresentEnd = tense === "present" && presentSlot > 0;
+      // Determine where the pronoun ending starts (for dashed .ending-box in Present & Past)
+      let endingBoxStart = -1;
+      if (lastRootIdx >= 0 && lastRootIdx + 1 < clusters.length) {
+        const tailBases = clusters.slice(lastRootIdx + 1).map(c => c.base).join("");
+        if (tense === "present" && presentSlot > 0) {
+          if (gizraId === "lamed-he" && tailBases === "ית") {
+            // e.g. נִבְנֵית -> י is ל״ה structure, ת is fem ending
+            endingBoxStart = lastRootIdx + 2;
+          } else {
+            endingBoxStart = lastRootIdx + 1;
+          }
+        } else if (tense === "past") {
+          if (gizraId === "lamed-he") {
+            if (tailBases === "ה") {
+              // e.g. בָּנָה (הוא) -> ה is ל״ה structure, no pronoun ending
+              endingBoxStart = -1;
+            } else if ((tailBases.startsWith("י") && tailBases.length > 1) || tailBases === "תה") {
+              // e.g. שָׁתִיתִי / בָּנִיתִי -> first י is ל״ה structure, תִי is pronoun ending
+              // e.g. בָּנְתָה -> ת is ל״ה bridge, ה is fem pronoun ending
+              endingBoxStart = lastRootIdx + 2;
+            } else {
+              // e.g. בָּנוּ -> וּ is plural pronoun ending
+              endingBoxStart = lastRootIdx + 1;
+            }
+          } else {
+            endingBoxStart = lastRootIdx + 1;
+          }
+        }
+      }
+
       let html = "";
       let boxBuf = "";
 
       for (let i = 0; i < clusters.length; i++) {
         const text = showNikud ? clusters[i].cluster : clusters[i].base;
-        const isEnding = lastRootIdx >= 0 && i > lastRootIdx;
+        const isAfterRoot = lastRootIdx >= 0 && i > lastRootIdx;
 
-        if (boxPresentEnd && isEnding) {
+        if (endingBoxStart >= 0 && i >= endingBoxStart) {
           boxBuf += text;
         } else {
           if (boxBuf) {
-            html += `<span class="present-ending">${boxBuf}</span>`;
+            html += `<span class="ending-box">${boxBuf}</span>`;
             boxBuf = "";
           }
           if (isRoot[i]) {
             html += text;
-          } else if (tense === "past" && isEnding) {
-            html += `<span class="past-ending">${text}</span>`;
-          } else if (tense === "future" && (i === 0 || (isEnding && (clusters[i].base === "י" || clusters[i].base === "ו")))) {
+          } else if (tense === "future" && (i === 0 || (isAfterRoot && (clusters[i].base === "י" || clusters[i].base === "ו")))) {
             html += `<span class="future-affix">${text}</span>`;
           } else {
             html += `<span class="struct-letter">${text}</span>`;
@@ -908,7 +932,7 @@
         }
       }
       if (boxBuf) {
-        html += `<span class="present-ending">${boxBuf}</span>`;
+        html += `<span class="ending-box">${boxBuf}</span>`;
       }
       return html;
     }
