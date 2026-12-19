@@ -745,6 +745,63 @@
                 future: ["אוֹהַב", "תֹּאהַב", "תֹּאהֲבִי", "יֹאהַב", "נֹאהַב", "תֹּאהֲבוּ", "יֹאהֲבוּ"]
               }
             ]
+          },
+          {
+            id: "exceptions",
+            levelLabel: "Цоколь",
+            isBasement: true,
+            gizraHe: "יוֹצְאֵי דּוֹפֶן",
+            gizraRu: "Исключения",
+            verbs: [
+              {
+                root: "ל-ק-ח",
+                meaning: "брать",
+                infinitive: "לָקַחַת",
+                present: ["לוֹקֵחַ", "לוֹקַחַת", "לוֹקְחִים", "לוֹקְחוֹת"],
+                past: ["לָקַחְתִּי", "לָקַחְתָּ", "לָקַחְתְּ", "לָקַח", "לָקְחָה", "לָקַחְנוּ", "לְקַחְתֶּם", "לָקְחוּ"],
+                future: ["אֶקַּח", "תִּקַּח", "תִּקְחִי", "יִקַּח", "נִקַּח", "תִּקְחוּ", "יִקְחוּ"]
+              },
+              {
+                root: "נ-פ-ל",
+                meaning: "падать",
+                infinitive: "לִפּוֹל",
+                present: ["נוֹפֵל", "נוֹפֶלֶת", "נוֹפְלִים", "נוֹפְלוֹת"],
+                past: ["נָפַלְתִּי", "נָפַלְתָּ", "נָפַלְתְּ", "נָפַל", "נָפְלָה", "נָפַלְנוּ", "נְפַלְתֶּם", "נָפְלוּ"],
+                future: ["אֶפּוֹל", "תִּפּוֹל", "תִּפְּלִי", "יִפּוֹל", "נִפּוֹל", "תִּפְּלוּ", "יִפְּלוּ"]
+              },
+              {
+                root: "נ-ג-ע",
+                meaning: "прикасаться",
+                infinitive: "לָגַעַת",
+                present: ["נוֹגֵעַ", "נוֹגַעַת", "נוֹגְעִים", "נוֹגְעוֹת"],
+                past: ["נָגַעְתִּי", "נָגַעְתָּ", "נָגַעְתְּ", "נָגַע", "נָגְעָה", "נָגַעְנוּ", "נְגַעְתֶּם", "נָגְעוּ"],
+                future: ["אֶגַּע", "תִּגַּע", "תִּגְּעִי", "יִגַּע", "נִגַּע", "תִּגְּעוּ", "יִגְּעוּ"]
+              },
+              {
+                root: "ה-ל-ך",
+                meaning: "идти / ходить",
+                infinitive: "לָלֶכֶת",
+                present: ["הוֹלֵךְ", "הוֹלֶכֶת", "הוֹלְכִים", "הוֹלְכוֹת"],
+                past: ["הָלַכְתִּי", "הָלַכְתָּ", "הָלַכְתְּ", "הָלַךְ", "הָלְכָה", "הָלַכְנוּ", "הֲלַכְתֶּם", "הָלְכוּ"],
+                future: ["אֵלֵךְ", "תֵּלֵךְ", "תֵּלְכִי", "יֵלֵךְ", "נֵלֵךְ", "תֵּלְכוּ", "יֵלְכוּ"]
+              },
+              {
+                root: "א-מ-ר",
+                meaning: "сказать",
+                infinitive: "לוֹמַר",
+                present: ["אוֹמֵר", "אוֹמֶרֶת", "אוֹמְרִים", "אוֹמְרוֹת"],
+                past: ["אָמַרְתִּי", "אָמַרְתָּ", "אָמַרְתְּ", "אָמַר", "אָמְרָה", "אָמַרְנוּ", "אֲמַרְתֶּם", "אָמְרוּ"],
+                future: ["אוֹמַר", "תֹּאמַר", "תֹּאמְרִי", "יֹאמַר", "נֹאמַר", "תֹּאמְרוּ", "יֹאמְרוּ"]
+              },
+              {
+                root: "נ-ת-נ",
+                meaning: "давать",
+                infinitive: "לָתֵת",
+                present: ["נוֹתֵן", "נוֹתֶנֶת", "נוֹתְנִים", "נוֹתְנוֹת"],
+                past: ["נָתַתִּי", "נָתַתָּ", "נָתַתְּ", "נָתַן", "נָתְנָה", "נָתַנּוּ", "נְתַתֶּם", "נָתְנוּ"],
+                future: ["אֶתֵּן", "תִּתֵּן", "תִּתְּנִי", "יִתֵּן", "נִתֵּן", "תִּתְּנוּ", "יִתְּנוּ"]
+              }
+            ]
           }
         ]
       }
@@ -825,16 +882,19 @@
           ? `<div class="p-1.5 space-y-1.5 bg-[var(--background)]/40 rounded-b-xl">
               ${b.floors.map(f => {
                 const isFloorSelected = isSelected && f.id === selectedFloorId;
-                const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : "";
+                const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : f.isBasement ? "▾" : "";
                 const primaryVerb = getFloorVerbs(f)[0];
                 const floorVerb = primaryVerb.infinitive
                   ? fmtVerbStruct(primaryVerb.infinitive, b.id, f.id, primaryVerb.root, "infinitive")
                   : fmtVerbStruct(primaryVerb.present[0], b.id, f.id, primaryVerb.root, "present", 0);
                 const floorClasses = isFloorSelected
                   ? "bg-[var(--secondary)] text-[var(--foreground)] border-[var(--primary)] ring-1 ring-[var(--primary)]"
-                  : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
+                  : f.isBasement
+                    ? "bg-[var(--secondary)]/60 text-[var(--foreground)] border-dashed border-[var(--border)] hover:border-[var(--primary)]"
+                    : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
 
                 return `
+                  ${f.isBasement ? `<div class="border-t-2 border-dashed border-[var(--border)] my-1"></div>` : ""}
                   <button
                     type="button"
                     data-building="${b.id}"
@@ -962,6 +1022,22 @@
         }
       } else if (gizraId === "ayin-vav") {
         targetRoot = [rootLetters[0], rootLetters[2]];
+      } else if (gizraId === "exceptions") {
+        if (tense === "infinitive") {
+          targetRoot = rootStr === "נ-ת-נ" ? [rootLetters[1]] : rootLetters.slice(1);
+        } else if (tense === "future") {
+          if (rootLetters[0] === "א") {
+            targetRoot = clusters[0]?.base === "א" ? rootLetters.slice(1) : [...rootLetters];
+          } else {
+            targetRoot = rootLetters.slice(1);
+          }
+        } else if (tense === "past" && rootStr === "נ-ת-נ") {
+          // In נָתַתִּי / נָתַתָּ / נָתַתְּ / נְתַתֶּם / נְתַתֶּן the 3rd root נ assimilates into תּ
+          const afterSecond = clusters.slice(2).map(c => normHeLetter(c.base));
+          if (!afterSecond.includes("נ")) {
+            targetRoot = [rootLetters[0], rootLetters[1]];
+          }
+        }
       } else if (tense === "future" && binyanId === "paal" && rootLetters[0] === "א" && clusters[0]?.base === "א" && clusters[1]?.base === "ו") {
         // e.g. אוֹהַב (אני): prefix א merges with root א
         targetRoot = rootLetters.slice(1);
