@@ -1201,6 +1201,78 @@
       }
     ];
 
+    // Повелительное наклонение (צִוּוּי): [אתה, את, אתם/אתן]
+    const IMPERATIVES = {
+      "nifal:ב-נ-ה":["הִבָּנֵה","הִבָּנִי","הִבָּנוּ"],
+      "nifal:ר-א-ה":["הֵרָאֵה","הֵרָאִי","הֵרָאוּ"],
+      "nifal:ע-ש-ה":["הֵעָשֵׂה","הֵעָשִׂי","הֵעָשׂוּ"],
+      "nifal:י-ל-ד":["הִוָּלֵד","הִוָּלְדִי","הִוָּלְדוּ"],
+      "nifal:י-ד-ע":["הִוָּדַע","הִוָּדְעִי","הִוָּדְעוּ"],
+      "nifal:י-ע-צ":["הִוָּעֵץ","הִוָּעֲצִי","הִוָּעֲצוּ"],
+      "nifal:כ-ת-ב":["הִכָּתֵב","הִכָּתְבִי","הִכָּתְבוּ"],
+      "nifal:כ-נ-ס":["הִכָּנֵס","הִכָּנְסִי","הִכָּנְסוּ"],
+      "nifal:ש-א-ר":["הִשָּׁאֵר","הִשָּׁאֲרִי","הִשָּׁאֲרוּ"],
+      "hitpael:ש-נ-ה":["הִשְׁתַּנֵּה","הִשְׁתַּנִּי","הִשְׁתַּנּוּ"],
+      "hitpael:נ-ק-ה":["הִתְנַקֵּה","הִתְנַקִּי","הִתְנַקּוּ"],
+      "hitpael:פ-נ-ה":["הִתְפַּנֵּה","הִתְפַּנִּי","הִתְפַּנּוּ"],
+      "hitpael:פ-ר-נ-ס":["הִתְפַּרְנֵס","הִתְפַּרְנְסִי","הִתְפַּרְנְסוּ"],
+      "hitpael:א-ר-ג-נ":["הִתְאַרְגֵּן","הִתְאַרְגְּנִי","הִתְאַרְגְּנוּ"],
+      "hitpael:ע-נ-י-נ":["הִתְעַנְיֵן","הִתְעַנְיְנִי","הִתְעַנְיְנוּ"],
+      "hitpael:ש-מ-ש":["הִשְׁתַּמֵּשׁ","הִשְׁתַּמְּשִׁי","הִשְׁתַּמְּשׁוּ"],
+      "hitpael:ס-ד-ר":["הִסְתַּדֵּר","הִסְתַּדְּרִי","הִסְתַּדְּרוּ"],
+      "hitpael:צ-ל-מ":["הִצְטַלֵּם","הִצְטַלְּמִי","הִצְטַלְּמוּ"],
+      "hitpael:ל-ב-ש":["הִתְלַבֵּשׁ","הִתְלַבְּשִׁי","הִתְלַבְּשׁוּ"],
+      "hitpael:ק-ש-ר":["הִתְקַשֵּׁר","הִתְקַשְּׁרִי","הִתְקַשְּׁרוּ"],
+      "hitpael:ק-ד-מ":["הִתְקַדֵּם","הִתְקַדְּמִי","הִתְקַדְּמוּ"],
+      "hifil:ר-א-ה":["הַרְאֵה","הַרְאִי","הַרְאוּ"],
+      "hifil:ע-ל-ה":["הַעֲלֵה","הַעֲלִי","הַעֲלוּ"],
+      "hifil:ר-ש-ה":["הַרְשֵׁה","הַרְשִׁי","הַרְשׁוּ"],
+      "hifil:ב-י-נ":["הָבֵן","הָבִינִי","הָבִינוּ"],
+      "hifil:כ-ו-נ":["הָכֵן","הָכִינִי","הָכִינוּ"],
+      "hifil:ב-ו-א":["הָבֵא","הָבִיאִי","הָבִיאוּ"],
+      "hifil:י-ר-ד":["הוֹרֵד","הוֹרִידִי","הוֹרִידוּ"],
+      "hifil:י-צ-א":["הוֹצֵא","הוֹצִיאִי","הוֹצִיאוּ"],
+      "hifil:י-ס-פ":["הוֹסֵף","הוֹסִיפִי","הוֹסִיפוּ"],
+      "hifil:ז-מ-נ":["הַזְמֵן","הַזְמִינִי","הַזְמִינוּ"],
+      "hifil:ס-ב-ר":["הַסְבֵּר","הַסְבִּירִי","הַסְבִּירוּ"],
+      "hifil:ת-ח-ל":["הַתְחֵל","הַתְחִילִי","הַתְחִילוּ"],
+      "piel:נ-ק-ה":["נַקֵּה","נַקִּי","נַקּוּ"],
+      "piel:ח-כ-ה":["חַכֵּה","חַכִּי","חַכּוּ"],
+      "piel:נ-ס-ה":["נַסֵּה","נַסִּי","נַסּוּ"],
+      "piel:ג-ל-ה":["גַּלֵּה","גַּלִּי","גַּלּוּ"],
+      "piel:ט-ל-פ-נ":["טַלְפֵּן","טַלְפְּנִי","טַלְפְּנוּ"],
+      "piel:פ-ר-ס-מ":["פַּרְסֵם","פַּרְסְמִי","פַּרְסְמוּ"],
+      "piel:ת-ר-ג-מ":["תַּרְגֵּם","תַּרְגְּמִי","תַּרְגְּמוּ"],
+      "piel:ש-ח-ק":["שַׂחֵק","שַׂחֲקִי","שַׂחֲקוּ"],
+      "piel:ב-ר-ך":["בָּרֵךְ","בָּרְכִי","בָּרְכוּ"],
+      "piel:א-ח-ר":["אַחֵר","אַחֲרִי","אַחֲרוּ"],
+      "piel:ד-ב-ר":["דַּבֵּר","דַּבְּרִי","דַּבְּרוּ"],
+      "piel:ש-ל-מ":["שַׁלֵּם","שַׁלְּמִי","שַׁלְּמוּ"],
+      "piel:ב-ש-ל":["בַּשֵּׁל","בַּשְּׁלִי","בַּשְּׁלוּ"],
+      "paal:ב-נ-ה":["בְּנֵה","בְּנִי","בְּנוּ"],
+      "paal:ש-ת-ה":["שְׁתֵה","שְׁתִי","שְׁתוּ"],
+      "paal:ק-נ-ה":["קְנֵה","קְנִי","קְנוּ"],
+      "paal:ה-י-ה":["הֱיֵה","הֱיִי","הֱיוּ"],
+      "paal:ג-ו-ר":["גּוּר","גּוּרִי","גּוּרוּ"],
+      "paal:ק-ו-מ":["קוּם","קוּמִי","קוּמוּ"],
+      "paal:ש-י-ר":["שִׁיר","שִׁירִי","שִׁירוּ"],
+      "paal:י-ש-ב":["שֵׁב","שְׁבִי","שְׁבוּ"],
+      "paal:י-ר-ד":["רֵד","רְדִי","רְדוּ"],
+      "paal:י-ד-ע":["דַּע","דְּעִי","דְּעוּ"],
+      "paal:כ-ת-ב":["כְּתֹב","כִּתְבִי","כִּתְבוּ"],
+      "paal:ע-ב-ד":["עֲבֹד","עִבְדִי","עִבְדוּ"],
+      "paal:א-ה-ב":["אֱהַב","אֶהֱבִי","אֶהֱבוּ"],
+      "paal:ל-ק-ח":["קַח","קְחִי","קְחוּ"],
+      "paal:נ-פ-ל":["נְפֹל","נִפְלִי","נִפְלוּ"],
+      "paal:נ-ג-ע":["גַּע","גְּעִי","גְּעוּ"],
+      "paal:ה-ל-ך":["לֵךְ","לְכִי","לְכוּ"],
+      "paal:א-מ-ר":["אֱמֹר","אִמְרִי","אִמְרוּ"],
+      "paal:נ-ת-נ":["תֵּן","תְּנִי","תְּנוּ"]
+    };
+    BUILDINGS.forEach(b => b.floors.forEach(f => (f.verbs || []).forEach(v => {
+      v.imperative = IMPERATIVES[b.id + ":" + v.root] || null; // pual / hufal: нет повелительного
+    })));
+
     // State
     let currentView = "home"; // "home" | "detail"
     let showNikud = true;
@@ -1208,7 +1280,7 @@
     let selectedBuildingId = "paal";
     let selectedFloorId = "shlemim";
     let selectedVerbIdx = 0;
-    let selectedTense = "present"; // "present" | "past" | "future"
+    let selectedTense = "present"; // "present" | "past" | "future" | "imperative"
 
     function fmtHe(str) {
       return showNikud ? str : stripNikud(str);
@@ -1388,6 +1460,11 @@
     function getPrefixInfo(binyanId, tense, rootLetters) {
       const sibilants = new Set(["ש", "ס", "צ", "ז"]);
       const isMetathesis = binyanId === "hitpael" && sibilants.has(rootLetters[0]);
+      if (tense === "imperative") {
+        if (binyanId === "paal" || binyanId === "piel") return { pre: 0, metathesis: false };
+        if (binyanId === "hitpael") return isMetathesis ? { pre: 1, metathesis: true } : { pre: 2, metathesis: false };
+        return { pre: 1, metathesis: false };
+      }
       if (binyanId === "paal") return { pre: tense === "infinitive" || tense === "future" ? 1 : 0, metathesis: false };
       if (binyanId === "piel") return { pre: tense === "past" ? 0 : 1, metathesis: false };
       if (binyanId === "pual") return { pre: tense === "past" ? 0 : 1, metathesis: false };
@@ -1411,13 +1488,15 @@
       if (gizraId === "lamed-he") {
         targetRoot = rootLetters.slice(0, -1);
       } else if (gizraId === "pe-yod") {
-        if (binyanId === "nifal" || binyanId === "hifil" || (binyanId === "paal" && (tense === "infinitive" || tense === "future"))) {
+        if (binyanId === "nifal" || binyanId === "hifil" || (binyanId === "paal" && (tense === "infinitive" || tense === "future" || tense === "imperative"))) {
           targetRoot = rootLetters.slice(1);
         }
       } else if (gizraId === "ayin-vav") {
         targetRoot = [rootLetters[0], rootLetters[2]];
       } else if (gizraId === "exceptions") {
-        if (tense === "infinitive") {
+        if (tense === "imperative") {
+          targetRoot = (rootStr === "נ-ת-נ") ? rootLetters.slice(1) : (rootStr === "נ-פ-ל" || rootStr === "א-מ-ר") ? [...rootLetters] : rootLetters.slice(1);
+        } else if (tense === "infinitive") {
           targetRoot = rootStr === "נ-ת-נ" ? [rootLetters[1]] : rootLetters.slice(1);
         } else if (tense === "future") {
           if (rootLetters[0] === "א") {
@@ -1465,6 +1544,8 @@
           } else {
             endingBoxStart = lastRootIdx + 1;
           }
+        } else if (tense === "imperative") {
+          if (presentSlot > 0 && lastRootIdx + 1 < clusters.length) endingBoxStart = clusters.length - 1;
         } else if (tense === "past") {
           if (gizraId === "lamed-he") {
             if (tailBases === "ה") {
@@ -1730,6 +1811,33 @@
       `;
     }
 
+    function renderImperative(forms, ctx) {
+      if (!forms) {
+        return `<div class="max-w-md mx-auto py-8 text-center hebrew text-lg text-[var(--muted-foreground)]">${fmtHe("אֵין צִוּוּי בַּבִּנְיָן הַזֶּה")}<div class="text-3xl mt-2">—</div></div>`;
+      }
+      const fmt = (w, slot) => fmtVerbStruct(w, ctx.binyanId, ctx.gizraId, ctx.root, "imperative", slot);
+      return `
+        <div class="max-w-2xl mx-auto py-1 space-y-2.5">
+          <div class="grid grid-cols-2 items-center px-1 pb-1.5 border-b border-[var(--border)]">
+            <div class="flex items-center justify-center">${renderGenderIcon("female")}</div>
+            <div class="flex items-center justify-center">${renderGenderIcon("male")}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+            ${renderVerbCell("אַתְּ", fmt(forms[1], 1), "gender-fem")}
+            ${renderVerbCell("אַתָּה", fmt(forms[0], 0), "gender-masc")}
+          </div>
+          <div class="flex items-center gap-3 py-1">
+            <div class="h-px flex-1 bg-[var(--border)]"></div>
+            <span class="hebrew text-sm font-medium text-[var(--muted-foreground)]">${fmtHe("רַבִּים")}</span>
+            <div class="h-px flex-1 bg-[var(--border)]"></div>
+          </div>
+          <div class="max-w-[260px] mx-auto">
+            ${renderVerbCell("אַתֶּם / אַתֶּן", fmt(forms[2], 2), "gender-common")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderInspector() {
       const panel = document.getElementById("inspectorPanel");
       const b = getBuilding(selectedBuildingId);
@@ -1744,6 +1852,8 @@
         conjugationHtml = renderPresentCross(v.present, morphCtx);
       } else if (selectedTense === "past") {
         conjugationHtml = renderSymmetricalTense("past", v.past, morphCtx);
+      } else if (selectedTense === "imperative") {
+        conjugationHtml = renderImperative(v.imperative, morphCtx);
       } else {
         conjugationHtml = renderSymmetricalTense("future", v.future, morphCtx);
       }
@@ -1858,7 +1968,8 @@
               ${[
                 { id: "present", he: "הוֹוֶה" },
                 { id: "past", he: "עָבָר" },
-                { id: "future", he: "עָתִיד" }
+                { id: "future", he: "עָתִיד" },
+                { id: "imperative", he: "צִוּוּי" }
               ].map(t => {
                 const isActive = selectedTense === t.id;
                 return `
