@@ -853,13 +853,7 @@
           targetRoot = rootLetters.slice(1);
         }
       } else if (gizraId === "ayin-vav") {
-        const stemBases = clusters.slice(pre).map(c => normHeLetter(c.base));
-        const idx0 = stemBases.indexOf(rootLetters[0]);
-        const idx2 = idx0 >= 0 ? stemBases.indexOf(rootLetters[2], idx0 + 1) : -1;
-        const midBetween = idx0 >= 0 && idx2 > idx0 + 1 ? stemBases.slice(idx0 + 1, idx2) : [];
-        if (!midBetween.includes(rootLetters[1])) {
-          targetRoot = [rootLetters[0], rootLetters[2]];
-        }
+        targetRoot = [rootLetters[0], rootLetters[2]];
       }
 
       const isRoot = new Array(clusters.length).fill(false);
