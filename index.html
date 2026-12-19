@@ -44,8 +44,24 @@
       display: inline-block;
       line-height: 1.15;
     }
-    .future-affix {
+    .future-prefix {
       color: var(--future-affix-color);
+      border-top: 2px dashed var(--future-affix-color);
+      border-left: 2px dashed var(--future-affix-color);
+      border-top-left-radius: 3px;
+      padding: 1px 2px 0 3px;
+      margin-inline-end: 1px;
+      display: inline-block;
+      line-height: 1.15;
+    }
+    .future-ending {
+      color: var(--future-affix-color);
+      border: 1.8px dashed var(--future-affix-color);
+      border-radius: 6px;
+      padding: 0 3px;
+      margin-inline-start: 2px;
+      display: inline-block;
+      line-height: 1.15;
     }
     .building-card {
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -606,39 +622,96 @@
             isPenthouse: true,
             gizraHe: "גִּזְרַת ל״ה",
             gizraRu: "Корни с 3-й буквой ה",
-            note: "Инфинитив на ־וֹת (לִבְנוֹת), в настоящем м.р. ־ֶה, ж.р. ־ָה.",
-            root: "ב-נ-ה",
-            meaning: "строить",
-            infinitive: "לִבְנוֹת",
-            present: ["בּוֹנֶה", "בּוֹנָה", "בּוֹנִים", "בּוֹנוֹת"],
-            past: ["בָּנִיתִי", "בָּנִיתָ", "בָּנִית", "בָּנָה", "בָּנְתָה", "בָּנִינוּ", "בְּנִיתֶם", "בָּנוּ"],
-            future: ["אֶבְנֶה", "תִּבְנֶה", "תִּבְנִי", "יִבְנֶה", "נִבְנֶה", "תִּבְנוּ", "יִבְנוּ"]
+            verbs: [
+              {
+                root: "ב-נ-ה",
+                meaning: "строить",
+                infinitive: "לִבְנוֹת",
+                present: ["בּוֹנֶה", "בּוֹנָה", "בּוֹנִים", "בּוֹנוֹת"],
+                past: ["בָּנִיתִי", "בָּנִיתָ", "בָּנִית", "בָּנָה", "בָּנְתָה", "בָּנִינוּ", "בְּנִיתֶם", "בָּנוּ"],
+                future: ["אֶבְנֶה", "תִּבְנֶה", "תִּבְנִי", "יִבְנֶה", "נִבְנֶה", "תִּבְנוּ", "יִבְנוּ"]
+              },
+              {
+                root: "ש-ת-ה",
+                meaning: "пить",
+                infinitive: "לִשְׁתּוֹת",
+                present: ["שׁוֹתֶה", "שׁוֹתָה", "שׁוֹתִים", "שׁוֹתוֹת"],
+                past: ["שָׁתִיתִי", "שָׁתִיתָ", "שָׁתִית", "שָׁתָה", "שָׁתְתָה", "שָׁתִינוּ", "שְׁתִיתֶם", "שָׁתוּ"],
+                future: ["אֶשְׁתֶּה", "תִּשְׁתֶּה", "תִּשְׁתִּי", "יִשְׁתֶּה", "נִשְׁתֶּה", "תִּשְׁתּוּ", "יִשְׁתּוּ"]
+              },
+              {
+                root: "ק-נ-ה",
+                meaning: "покупать",
+                infinitive: "לִקְנוֹת",
+                present: ["קוֹנֶה", "קוֹנָה", "קוֹנִים", "קוֹנוֹת"],
+                past: ["קָנִיתִי", "קָנִיתָ", "קָנִית", "קָנָה", "קָנְתָה", "קָנִינוּ", "קְנִיתֶם", "קָנוּ"],
+                future: ["אֶקְנֶה", "תִּקְנֶה", "תִּקְנִי", "יִקְנֶה", "נִקְנֶה", "תִּקְנוּ", "יִקְנוּ"]
+              }
+            ]
           },
           {
             id: "ayin-vav",
             levelLabel: "3 этаж",
             gizraHe: "גִּזְרַת ע״ו / ע״י",
             gizraRu: "2-буквенная основа (средняя ו/י)",
-            note: "Короткие глаголы: в настоящем и прошедшем 3-го лица совпадают (גָּר / גָּרָה).",
-            root: "ג-ו-ר",
-            meaning: "жить / проживать",
-            infinitive: "לָגוּר",
-            present: ["גָּר", "גָּרָה", "גָּרִים", "גָּרוֹת"],
-            past: ["גַּרְתִּי", "גַּרְתָּ", "גַּרְתְּ", "גָּר", "גָּרָה", "גַּרְנוּ", "גַּרְתֶּם", "גָּרוּ"],
-            future: ["אָגוּר", "תָּגוּר", "תָּגוּרִי", "יָגוּר", "נָגוּר", "תָּגוּרוּ", "יָגוּרוּ"]
+            verbs: [
+              {
+                root: "ג-ו-ר",
+                meaning: "жить / проживать",
+                infinitive: "לָגוּר",
+                present: ["גָּר", "גָּרָה", "גָּרִים", "גָּרוֹת"],
+                past: ["גַּרְתִּי", "גַּרְתָּ", "גַּרְתְּ", "גָּר", "גָּרָה", "גַּרְנוּ", "גַּרְתֶּם", "גָּרוּ"],
+                future: ["אָגוּר", "תָּגוּר", "תָּגוּרִי", "יָגוּר", "נָגוּר", "תָּגוּרוּ", "יָגוּרוּ"]
+              },
+              {
+                root: "ק-ו-מ",
+                meaning: "вставать",
+                infinitive: "לָקוּם",
+                present: ["קָם", "קָמָה", "קָמִים", "קָמוֹת"],
+                past: ["קַמְתִּי", "קַמְתָּ", "קַמְתְּ", "קָם", "קָמָה", "קַמְנוּ", "קַמְתֶּם", "קָמוּ"],
+                future: ["אָקוּם", "תָּקוּם", "תָּקוּמִי", "יָקוּם", "נָקוּם", "תָּקוּמוּ", "יָקוּמוּ"]
+              },
+              {
+                root: "ש-י-ר",
+                meaning: "петь",
+                infinitive: "לָשִׁיר",
+                present: ["שָׁר", "שָׁרָה", "שָׁרִים", "שָׁרוֹת"],
+                past: ["שַׁרְתִּי", "שַׁרְתָּ", "שַׁרְתְּ", "שָׁר", "שָׁרָה", "שַׁרְנוּ", "שַׁרְתֶּם", "שָׁרוּ"],
+                future: ["אָשִׁיר", "תָּשִׁיר", "תָּשִׁירִי", "יָשִׁיר", "נָשִׁיר", "תָּשִׁירוּ", "יָשִׁירוּ"]
+              }
+            ]
           },
           {
             id: "pe-yod",
             levelLabel: "2 этаж",
             gizraHe: "גִּזְרַת פ״י",
             gizraRu: "1-я корневая י выпадает в инфинитиве",
-            note: "Инфинитив на ־ֶת (לָשֶׁבֶת, לָלֶכֶת), первая י исчезает в инфинитиве и будущем.",
-            root: "י-ש-ב",
-            meaning: "сидеть",
-            infinitive: "לָשֶׁבֶת",
-            present: ["יוֹשֵׁב", "יוֹשֶׁבֶת", "יוֹשְׁבִים", "יוֹשְׁבוֹת"],
-            past: ["יָשַׁבְתִּי", "יָשַׁבְתָּ", "יָשַׁבְתְּ", "יָשַׁב", "יָשְׁבָה", "יָשַׁבְנוּ", "יְשַׁבְתֶּם", "יָשְׁבוּ"],
-            future: ["אֵשֵׁב", "תֵּשֵׁב", "תֵּשְׁבִי", "יֵשֵׁב", "נֵשֵׁב", "תֵּשְׁבוּ", "יֵשְׁבוּ"]
+            verbs: [
+              {
+                root: "י-ש-ב",
+                meaning: "сидеть",
+                infinitive: "לָשֶׁבֶת",
+                present: ["יוֹשֵׁב", "יוֹשֶׁבֶת", "יוֹשְׁבִים", "יוֹשְׁבוֹת"],
+                past: ["יָשַׁבְתִּי", "יָשַׁבְתָּ", "יָשַׁבְתְּ", "יָשַׁב", "יָשְׁבָה", "יָשַׁבְנוּ", "יְשַׁבְתֶּם", "יָשְׁבוּ"],
+                future: ["אֵשֵׁב", "תֵּשֵׁב", "תֵּשְׁבִי", "יֵשֵׁב", "נֵשֵׁב", "תֵּשְׁבוּ", "יֵשְׁבוּ"]
+              },
+              {
+                root: "י-ר-ד",
+                meaning: "спускаться",
+                infinitive: "לָרֶדֶת",
+                present: ["יוֹרֵד", "יוֹרֶדֶת", "יוֹרְדִים", "יוֹרְדוֹת"],
+                past: ["יָרַדְתִּי", "יָרַדְתָּ", "יָרַדְתְּ", "יָרַד", "יָרְדָה", "יָרַדְנוּ", "יְרַדְתֶּם", "יָרְדוּ"],
+                future: ["אֵרֵד", "תֵּרֵד", "תֵּרְדִי", "יֵרֵד", "נֵרֵד", "תֵּרְדוּ", "יֵרְדוּ"]
+              },
+              {
+                root: "י-ד-ע",
+                meaning: "знать",
+                infinitive: "לָדַעַת",
+                present: ["יוֹדֵעַ", "יוֹדַעַת", "יוֹדְעִים", "יוֹדְעוֹת"],
+                past: ["יָדַעְתִּי", "יָדַעְתָּ", "יָדַעְתְּ", "יָדַע", "יָדְעָה", "יָדַעְנוּ", "יְדַעְתֶּם", "יָדְעוּ"],
+                future: ["אֵדַע", "תֵּדַע", "תֵּדְעִי", "יֵדַע", "נֵדַע", "תֵּדְעוּ", "יֵדְעוּ"]
+              }
+            ]
           },
           {
             id: "shlemim",
@@ -646,13 +719,32 @@
             isBase: true,
             gizraHe: "גִּזְרַת הַשְּׁלֵמִים",
             gizraRu: "Целые 3-буквенные корни",
-            note: "Фундамент всей системы: инфинитив לִפְעוֹל, настоящее О–Э (כּוֹתֵב).",
-            root: "כ-ת-ב",
-            meaning: "писать",
-            infinitive: "לִכְתּוֹב",
-            present: ["כּוֹתֵב", "כּוֹתֶבֶת", "כּוֹתְבִים", "כּוֹתְבוֹת"],
-            past: ["כָּתַבְתִּי", "כָּתַבְתָּ", "כָּתַבְתְּ", "כָּתַב", "כָּתְבָה", "כָּתַבְנוּ", "כְּתַבְתֶּם", "כָּתְבוּ"],
-            future: ["אֶכְתּוֹב", "תִּכְתּוֹב", "תִּכְתְּבִי", "יִכְתּוֹב", "נִכְתּוֹב", "תִּכְתְּבוּ", "יִכְתְּבוּ"]
+            verbs: [
+              {
+                root: "כ-ת-ב",
+                meaning: "писать",
+                infinitive: "לִכְתּוֹב",
+                present: ["כּוֹתֵב", "כּוֹתֶבֶת", "כּוֹתְבִים", "כּוֹתְבוֹת"],
+                past: ["כָּתַבְתִּי", "כָּתַבְתָּ", "כָּתַבְתְּ", "כָּתַב", "כָּתְבָה", "כָּתַבְנוּ", "כְּתַבְתֶּם", "כָּתְבוּ"],
+                future: ["אֶכְתּוֹב", "תִּכְתּוֹב", "תִּכְתְּבִי", "יִכְתּוֹב", "נִכְתּוֹב", "תִּכְתְּבוּ", "יִכְתְּבוּ"]
+              },
+              {
+                root: "ע-ב-ד",
+                meaning: "работать",
+                infinitive: "לַעֲבוֹד",
+                present: ["עוֹבֵד", "עוֹבֶדֶת", "עוֹבְדִים", "עוֹבְדוֹת"],
+                past: ["עָבַדְתִּי", "עָבַדְתָּ", "עָבַדְתְּ", "עָבַד", "עָבְדָה", "עָבַדְנוּ", "עֲבַדְתֶּם", "עָבְדוּ"],
+                future: ["אֶעֱבוֹד", "תַּעֲבוֹד", "תַּעַבְדִי", "יַעֲבוֹד", "נַעֲבוֹד", "תַּעַבְדוּ", "יַעַבְדוּ"]
+              },
+              {
+                root: "א-ה-ב",
+                meaning: "любить",
+                infinitive: "לֶאֱהוֹב",
+                present: ["אוֹהֵב", "אוֹהֶבֶת", "אוֹהֲבִים", "אוֹהֲבוֹת"],
+                past: ["אָהַבְתִּי", "אָהַבְתָּ", "אָהַבְתְּ", "אָהַב", "אָהֲבָה", "אָהַבְנוּ", "אֲהַבְתֶּם", "אָהֲבוּ"],
+                future: ["אוֹהַב", "תֹּאהַב", "תֹּאהֲבִי", "יֹאהַב", "נֹאהַב", "תֹּאהֲבוּ", "יֹאהֲבוּ"]
+              }
+            ]
           }
         ]
       }
@@ -664,6 +756,7 @@
     let showFloors = true;
     let selectedBuildingId = "paal";
     let selectedFloorId = "shlemim";
+    let selectedVerbIdx = 0;
     let selectedTense = "present"; // "present" | "past" | "future"
 
     function fmtHe(str) {
@@ -678,6 +771,15 @@
       return building.floors.find(f => f.id === floorId) || building.floors[building.floors.length - 1];
     }
 
+    function getFloorVerbs(floor) {
+      return Array.isArray(floor.verbs) && floor.verbs.length ? floor.verbs : [floor];
+    }
+
+    function getActiveVerb(floor) {
+      const list = getFloorVerbs(floor);
+      return list[selectedVerbIdx] || list[0];
+    }
+
     function updateMenorahHighlight(activeBuilding) {
       ["arc-pair-1", "arc-pair-2", "arc-pair-3", "arc-center"].forEach(id => {
         const el = document.getElementById(id);
@@ -688,10 +790,11 @@
       });
     }
 
-    function openDetail(buildingId, floorId) {
+    function openDetail(buildingId, floorId, verbIdx = 0) {
       const b = getBuilding(buildingId);
       selectedBuildingId = b.id;
       selectedFloorId = floorId && b.floors.some(f => f.id === floorId) ? floorId : "shlemim";
+      selectedVerbIdx = verbIdx;
       currentView = "detail";
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -723,26 +826,38 @@
               ${b.floors.map(f => {
                 const isFloorSelected = isSelected && f.id === selectedFloorId;
                 const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : "";
-                const floorVerb = f.infinitive
-                  ? fmtVerbStruct(f.infinitive, b.id, f.id, f.root, "infinitive")
-                  : fmtVerbStruct(f.present[0], b.id, f.id, f.root, "present", 0);
+                const verbList = getFloorVerbs(f);
                 const floorClasses = isFloorSelected
-                  ? "bg-[var(--secondary)] text-[var(--foreground)] border-[var(--primary)] ring-1 ring-[var(--primary)] font-semibold"
+                  ? "bg-[var(--secondary)] text-[var(--foreground)] border-[var(--primary)] ring-1 ring-[var(--primary)]"
                   : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
 
+                const verbsButtonsHtml = verbList.map((v, vIdx) => {
+                  const verbHtml = v.infinitive
+                    ? fmtVerbStruct(v.infinitive, b.id, f.id, v.root, "infinitive")
+                    : fmtVerbStruct(v.present[0], b.id, f.id, v.root, "present", 0);
+                  return `
+                    <button
+                      type="button"
+                      data-building="${b.id}"
+                      data-floor="${f.id}"
+                      data-verb-idx="${vIdx}"
+                      class="w-full py-0.5 px-1 rounded-md hover:bg-[var(--secondary)] cursor-pointer transition"
+                    >
+                      <span class="hebrew text-sm sm:text-base font-bold leading-snug">${verbHtml}</span>
+                    </button>
+                  `;
+                }).join("");
+
                 return `
-                  <button
-                    type="button"
-                    data-building="${b.id}"
-                    data-floor="${f.id}"
-                    class="floor-btn w-full text-center px-2 py-2 rounded-lg border cursor-pointer ${floorClasses}"
-                  >
-                    <div class="flex items-center justify-center gap-1 opacity-75">
+                  <div class="floor-btn w-full text-center px-1.5 py-2 rounded-lg border ${floorClasses}">
+                    <div class="flex items-center justify-center gap-1 opacity-75 mb-0.5">
                       ${badgeIcon ? `<span class="text-xs">${badgeIcon}</span>` : ""}
                       <span class="hebrew text-xs font-light leading-snug">${fmtHe(f.gizraHe)}</span>
                     </div>
-                    <div class="hebrew text-base font-bold mt-0.5 leading-snug">${floorVerb}</div>
-                  </button>
+                    <div class="flex flex-col divide-y divide-[var(--border)]/60">
+                      ${verbsButtonsHtml}
+                    </div>
+                  </div>
                 `;
               }).join("")}
             </div>`
@@ -790,13 +905,17 @@
       // Attach listeners
       grid.querySelectorAll("[data-select-building]").forEach(btn => {
         btn.addEventListener("click", () => {
-          openDetail(btn.getAttribute("data-select-building"), "shlemim");
+          openDetail(btn.getAttribute("data-select-building"), "shlemim", 0);
         });
       });
 
       grid.querySelectorAll("[data-floor]").forEach(btn => {
         btn.addEventListener("click", () => {
-          openDetail(btn.getAttribute("data-building"), btn.getAttribute("data-floor"));
+          openDetail(
+            btn.getAttribute("data-building"),
+            btn.getAttribute("data-floor"),
+            Number(btn.getAttribute("data-verb-idx") || 0)
+          );
         });
       });
     }
@@ -854,6 +973,9 @@
         }
       } else if (gizraId === "ayin-vav") {
         targetRoot = [rootLetters[0], rootLetters[2]];
+      } else if (tense === "future" && binyanId === "paal" && rootLetters[0] === "א" && clusters[0]?.base === "א" && clusters[1]?.base === "ו") {
+        // e.g. אוֹהַב (אני): prefix א merges with root א
+        targetRoot = rootLetters.slice(1);
       }
 
       const isRoot = new Array(clusters.length).fill(false);
@@ -880,7 +1002,6 @@
         const tailBases = clusters.slice(lastRootIdx + 1).map(c => c.base).join("");
         if (tense === "present" && presentSlot > 0) {
           if (gizraId === "lamed-he" && tailBases === "ית") {
-            // e.g. נִבְנֵית -> י is ל״ה structure, ת is fem ending
             endingBoxStart = lastRootIdx + 2;
           } else {
             endingBoxStart = lastRootIdx + 1;
@@ -888,14 +1009,10 @@
         } else if (tense === "past") {
           if (gizraId === "lamed-he") {
             if (tailBases === "ה") {
-              // e.g. בָּנָה (הוא) -> ה is ל״ה structure, no pronoun ending
               endingBoxStart = -1;
             } else if ((tailBases.startsWith("י") && tailBases.length > 1) || tailBases === "תה") {
-              // e.g. שָׁתִיתִי / בָּנִיתִי -> first י is ל״ה structure, תִי is pronoun ending
-              // e.g. בָּנְתָה -> ת is ל״ה bridge, ה is fem pronoun ending
               endingBoxStart = lastRootIdx + 2;
             } else {
-              // e.g. בָּנוּ -> וּ is plural pronoun ending
               endingBoxStart = lastRootIdx + 1;
             }
           } else {
@@ -920,8 +1037,10 @@
           }
           if (isRoot[i]) {
             html += text;
-          } else if (tense === "future" && (i === 0 || (isAfterRoot && (clusters[i].base === "י" || clusters[i].base === "ו")))) {
-            html += `<span class="future-affix">${text}</span>`;
+          } else if (tense === "future" && i === 0) {
+            html += `<span class="future-prefix">${text}</span>`;
+          } else if (tense === "future" && isAfterRoot && (clusters[i].base === "י" || clusters[i].base === "ו")) {
+            html += `<span class="future-ending">${text}</span>`;
           } else {
             html += `<span class="struct-letter">${text}</span>`;
           }
@@ -1156,19 +1275,45 @@
       const panel = document.getElementById("inspectorPanel");
       const b = getBuilding(selectedBuildingId);
       const f = getFloor(b, selectedFloorId);
+      const verbList = getFloorVerbs(f);
+      const v = getActiveVerb(f);
       const partner = b.pairId ? getBuilding(b.pairId) : null;
-      const morphCtx = { binyanId: b.id, gizraId: f.id, root: f.root };
+      const morphCtx = { binyanId: b.id, gizraId: f.id, root: v.root };
 
       let conjugationHtml = "";
       if (selectedTense === "present") {
-        conjugationHtml = renderPresentCross(f.present, morphCtx);
+        conjugationHtml = renderPresentCross(v.present, morphCtx);
       } else if (selectedTense === "past") {
-        conjugationHtml = renderSymmetricalTense("past", f.past, morphCtx);
+        conjugationHtml = renderSymmetricalTense("past", v.past, morphCtx);
       } else {
-        conjugationHtml = renderSymmetricalTense("future", f.future, morphCtx);
+        conjugationHtml = renderSymmetricalTense("future", v.future, morphCtx);
       }
 
       const partnerHasSameFloor = partner && partner.floors.some(pf => pf.id === f.id);
+
+      const verbSwitcherHtml = verbList.length > 1
+        ? `<div class="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-[var(--border)]">
+            ${verbList.map((item, idx) => {
+              const active = idx === selectedVerbIdx;
+              const labelHtml = item.infinitive
+                ? fmtVerbStruct(item.infinitive, b.id, f.id, item.root, "infinitive")
+                : fmtVerbStruct(item.present[0], b.id, f.id, item.root, "present", 0);
+              return `
+                <button
+                  type="button"
+                  data-verb-select="${idx}"
+                  class="px-3 py-1.5 rounded-xl border text-base font-bold cursor-pointer transition ${
+                    active
+                      ? "bg-[var(--secondary)] text-[var(--foreground)] border-[var(--primary)] ring-1 ring-[var(--primary)]"
+                      : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
+                  }"
+                >
+                  <span class="hebrew">${labelHtml}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>`
+        : "";
 
       panel.innerHTML = `
         <!-- Top Bar: Building + Floor identity + Jump to Partner -->
@@ -1179,7 +1324,7 @@
                 <span class="hebrew text-sm">${fmtHe(b.nameHe)}</span>
               </span>
               <span class="text-xs text-[var(--muted-foreground)]">
-                <span class="hebrew">שׁוֹרֶשׁ:</span> <strong class="hebrew text-sm text-[var(--foreground)]">${f.root}</strong>
+                <span class="hebrew">שׁוֹרֶשׁ:</span> <strong class="hebrew text-sm text-[var(--foreground)]">${v.root}</strong>
               </span>
             </div>
 
@@ -1204,20 +1349,23 @@
 
         <!-- Infinitive Card + Floor Quick Switcher -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Infinitive Spotlight -->
-          <div class="md:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <div class="hebrew text-sm font-medium text-[var(--muted-foreground)]">
-                ${fmtHe("שֵׁם הַפּוֹעַל")}
+          <!-- Infinitive Spotlight + Clickable Verb Picker -->
+          <div class="md:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div class="hebrew text-sm font-medium text-[var(--muted-foreground)]">
+                  ${fmtHe("שֵׁם הַפּוֹעַל")}
+                </div>
+                ${v.infinitive
+                  ? `<div class="hebrew text-3xl sm:text-4xl font-bold mt-1 text-[var(--foreground)]">${fmtVerbStruct(v.infinitive, b.id, f.id, v.root, "infinitive")}</div>`
+                  : `<div class="hebrew text-lg font-semibold mt-1.5 text-[var(--muted-foreground)]">—</div>`
+                }
               </div>
-              ${f.infinitive
-                ? `<div class="hebrew text-3xl sm:text-4xl font-bold mt-1 text-[var(--foreground)]">${fmtVerbStruct(f.infinitive, b.id, f.id, f.root, "infinitive")}</div>`
-                : `<div class="hebrew text-lg font-semibold mt-1.5 text-[var(--muted-foreground)]">—</div>`
-              }
+              <div class="sm:text-right">
+                <div class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${v.meaning}</div>
+              </div>
             </div>
-            <div class="sm:text-right">
-              <div class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${f.meaning}</div>
-            </div>
+            ${verbSwitcherHtml}
           </div>
 
           <!-- Quick floor switcher inside this building -->
@@ -1279,6 +1427,13 @@
       `;
 
       // Bind inspector controls
+      panel.querySelectorAll("[data-verb-select]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedVerbIdx = Number(btn.getAttribute("data-verb-select") || 0);
+          renderInspector();
+        });
+      });
+
       panel.querySelectorAll("[data-tense]").forEach(btn => {
         btn.addEventListener("click", () => {
           selectedTense = btn.getAttribute("data-tense");
@@ -1289,6 +1444,7 @@
       panel.querySelectorAll("[data-quick-floor]").forEach(btn => {
         btn.addEventListener("click", () => {
           selectedFloorId = btn.getAttribute("data-quick-floor");
+          selectedVerbIdx = 0;
           renderAll();
         });
       });
@@ -1298,6 +1454,7 @@
         jumpBtn.addEventListener("click", () => {
           selectedBuildingId = partner.id;
           selectedFloorId = partnerHasSameFloor ? f.id : "shlemim";
+          selectedVerbIdx = 0;
           renderAll();
         });
       }
