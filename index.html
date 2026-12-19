@@ -148,20 +148,20 @@
         <div class="flex flex-wrap items-center gap-4">
           <span class="inline-flex items-center gap-1.5">
             <span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-1);"></span>
-            Активные (справа)
+            <span class="hebrew text-sm font-medium text-[var(--foreground)]">פָּעִיל</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-3);"></span>
-            Возвратный (центр)
+            <span class="hebrew text-sm font-medium text-[var(--foreground)]">חוֹזֵר</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-2);"></span>
-            Пассивные (слева)
+            <span class="hebrew text-sm font-medium text-[var(--foreground)]">סָבִיל</span>
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <span>★ <strong class="text-[var(--foreground)] hebrew">ל״ה</strong></span>
-          <span>■ <strong class="text-[var(--foreground)] hebrew">שלמים</strong></span>
+          <span>■ <strong class="text-[var(--foreground)] hebrew">שְׁלֵמִים</strong></span>
         </div>
       </div>
 
@@ -725,7 +725,8 @@
           ? `<div class="p-1.5 space-y-1.5 bg-[var(--background)]/40 rounded-b-xl">
               ${b.floors.map(f => {
                 const isFloorSelected = isSelected && f.id === selectedFloorId;
-                const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : "•";
+                const badgeIcon = f.isPenthouse ? "★" : f.isBase ? "■" : "";
+                const floorVerb = f.infinitive ? fmtHe(f.infinitive) : fmtHe(f.present[0]);
                 const floorClasses = isFloorSelected
                   ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold"
                   : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
@@ -735,12 +736,13 @@
                     type="button"
                     data-building="${b.id}"
                     data-floor="${f.id}"
-                    class="floor-btn w-full text-left px-2 py-2 rounded-lg border cursor-pointer ${floorClasses}"
+                    class="floor-btn w-full text-center px-2 py-2 rounded-lg border cursor-pointer ${floorClasses}"
                   >
-                    <div class="flex items-center justify-between gap-1">
-                      <span class="text-xs opacity-80 truncate">${badgeIcon} ${f.levelLabel}</span>
+                    <div class="flex items-center justify-center gap-1">
+                      ${badgeIcon ? `<span class="text-xs opacity-70">${badgeIcon}</span>` : ""}
+                      <span class="hebrew text-base font-bold leading-snug">${floorVerb}</span>
                     </div>
-                    <div class="hebrew text-sm font-semibold mt-0.5 leading-snug">${fmtHe(f.gizraHe)}</div>
+                    <div class="hebrew text-xs opacity-75 mt-0.5 leading-snug">${fmtHe(f.gizraHe)}</div>
                   </button>
                 `;
               }).join("")}
@@ -750,7 +752,7 @@
               data-select-building="${b.id}"
               class="w-full px-2 py-3 text-center text-xs text-[var(--muted-foreground)] bg-[var(--background)]/40 hover:bg-[var(--secondary)]/50 rounded-b-xl cursor-pointer"
             >
-              ${b.floors.length} этажа · открыть
+              <span class="hebrew">${b.floors.length} ${fmtHe("גִּזְרוֹת")}</span>
             </button>`;
 
         return `
@@ -762,11 +764,9 @@
             <button
               type="button"
               data-select-building="${b.id}"
-              class="w-full px-2 pt-2.5 pb-2 text-center border-b border-[var(--border)] hover:bg-[var(--secondary)]/50 cursor-pointer"
+              class="w-full px-2 py-3 text-center border-b border-[var(--border)] hover:bg-[var(--secondary)]/50 cursor-pointer"
             >
               <div class="hebrew text-lg sm:text-xl font-bold leading-tight">${fmtHe(b.nameHe)}</div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${b.role}</div>
-              ${isPartner ? `<div class="mt-1 inline-block px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">парный</div>` : ""}
             </button>
 
             <!-- Floors stack (Penthouse on top -> 1st floor at bottom) -->
@@ -1157,9 +1157,6 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold text-[var(--primary-foreground)]" style="background: ${b.accent};">
                 <span class="hebrew text-sm">${fmtHe(b.nameHe)}</span>
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-                ${f.isPenthouse ? "★ " : f.isBase ? "■ " : ""}${f.levelLabel}
               </span>
               <span class="text-xs text-[var(--muted-foreground)]">
                 <span class="hebrew">שׁוֹרֶשׁ:</span> <strong class="hebrew text-sm text-[var(--foreground)]">${f.root}</strong>
